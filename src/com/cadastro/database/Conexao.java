@@ -7,18 +7,14 @@ import java.sql.SQLException;
 public class Conexao {
 
     private static final String URL =
-             "jdbc:mysql://localhost:3306/sistema_cadastro";
+            "jdbc:mysql://localhost:3306/sistema_cadastro";
 
     private static final String USUARIO = "root";
-    private static final String SENHA = "Matheus12345";
 
-    public static Connection conectar () throws SQLException {
+    private static final String SENHA =
+            System.getenv("MYSQL_SENHA");
 
-        return DriverManager.getConnection(
-                URL,
-                USUARIO,
-                SENHA
-        );
+    public static Connection conectar() throws SQLException {
+        return DriverManager.getConnection(URL, USUARIO, SENHA);
     }
-
 }

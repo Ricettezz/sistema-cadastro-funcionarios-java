@@ -148,5 +148,38 @@ public class FuncionarioDAO {
             System.out.println("Erro ao excluir funcionário.");
             e.printStackTrace();
         }
+    }public List<Funcionario> buscarPorNome(String nome) {
+
+        List<Funcionario> funcionarios = new ArrayList<>();
+
+        String sql = "SELECT * FROM funcionarios WHERE nome LIKE ?";
+
+        try (Connection conexao = Conexao.conectar();
+             PreparedStatement comando = conexao.prepareStatement(sql)) {
+
+            comando.setString(1, "%" + nome + "%");
+
+            ResultSet resultado = comando.executeQuery();
+
+            while (resultado.next()) {
+
+                Funcionario funcionario = new Funcionario(
+                        resultado.getInt("id"),
+                        resultado.getString("nome"),
+                        resultado.getString("email"),
+                        resultado.getString("cargo"),
+                        resultado.getDouble("salario")
+                );
+
+                funcionarios.add(funcionario);
+            }
+
+        } catch (SQLException e) {
+
+            System.out.println("Erro ao buscar funcionário por nome.");
+            e.printStackTrace();
+        }
+
+        return funcionarios;
     }
 }
